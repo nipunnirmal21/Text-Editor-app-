@@ -29,7 +29,16 @@ class TextEditor:
                     content= file.read()
                     self.text_area.delete("1.0",tk.END)
                     self.text_area.insert(tk.END, content)
-                    
+
+        def save_file(self):
+            file_path = filedialog.askopenfilename(defaultextension=".txt, filetypes=[("Text files","*")]):
+                    if file_path:
+                    content = self.text_area.get("1.0",tk.END)
+                    with open(file_path, "W") as file:
+                        file.write(content)
+
+        def cut_text(self):
+            self.text_area.event_generate("<<cut>>")
 
 
   
