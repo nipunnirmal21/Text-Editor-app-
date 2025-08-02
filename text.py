@@ -22,5 +22,14 @@ class TextEditor:
         self.edit_menu.add_command(label="Paste" , command=self.paste_text)
         self.menu_bar.add_cascade(label="Edit" , menu=self.edit_menu)
 
+        def open_file(self):
+            file_path = filedialog.askopenfilename(filetypes=[("Text files"< "*.text")])
+            if file_path:
+                with open(file_path, "r") as file:
+                    content= file.read()
+                    self.text_area.delete("1.0",tk.END)
+                    self.text_area.insert(tk.END, content)
+                    
+
 
   
