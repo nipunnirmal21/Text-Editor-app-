@@ -1,0 +1,26 @@
+import tkinter as tk 
+from tkinter import filedialog
+
+class TextEditor:
+    def __init__(self,root):
+        self.root = root
+        self.text_area = tk.text(self.root)
+        self.text_area.pack()
+
+        self.menu_bar = tk.Menu(self.root)
+        self.file_menu = tk.Menu(self.menu_bar, tearoff=0) 
+        self.file_menu.add_command(label="open", command=self.open_file)
+        self.file_menu.add_command(label="save", command=self.save_file) 
+        self.file_menu.add_separator()
+        self.file_menu.add_command(label="Exit" , command=self.root.quit)
+        self.menu_bar.add_cascade(label="file" , menu=self.file_menu)
+
+        
+        self.edit_menu = tk.Menu(self.menu_bar, tearoff=0) 
+        self.edit_menu.add_command(label="Cut", command=self.cut_text)
+        self.edit_menu.add_command(label="Copy", command=self.copy_text) 
+        self.edit_menu.add_command(label="Paste" , command=self.paste_text)
+        self.menu_bar.add_cascade(label="Edit" , menu=self.edit_menu)
+
+
+  
