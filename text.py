@@ -31,14 +31,26 @@ class TextEditor:
                     self.text_area.insert(tk.END, content)
 
         def save_file(self):
-            file_path = filedialog.askopenfilename(defaultextension=".txt, filetypes=[("Text files","*")]):
-                    if file_path:
+            file_path = filedialog.askopenfilename(defaultextension=".txt", filetypes=[("Text files","*.text")])
+            if file_path:
                     content = self.text_area.get("1.0",tk.END)
                     with open(file_path, "W") as file:
                         file.write(content)
 
         def cut_text(self):
-            self.text_area.event_generate("<<cut>>")
+            self.text_area.event_generate("<<Cut>>")
+
+        def copy_text(self):
+            self.text_area.event_generate("<<Copy>>")
+
+        def paste_text(self):
+            self.text_area.event_generate("<<Paste>>")
+
+root = tk.Tk()
+root.title("TextEditor")
+app = TextEditor(root)
+root.mainloop()
+
 
 
   
